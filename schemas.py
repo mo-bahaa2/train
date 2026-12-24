@@ -46,3 +46,40 @@ class ToolSuggestionResponse(BaseModel):
 class DeleteSuggestionResponse(BaseModel):
     message: str
     deleted_id: int
+
+
+class ContactMessageCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=120, examples=["Ahmed Ali"])
+    email: str = Field(..., min_length=3, max_length=200, examples=["ahmed@example.com"])
+    service: str = Field(..., min_length=1, max_length=80, examples=["uiux"])
+    message: str = Field(..., min_length=1, max_length=4000, examples=["Need a dashboard UI/UX design"])
+
+    @field_validator("name", "service", "message")
+    @classmethod
+    def strip_non_empty(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Field cannot be empty")
+        return cleaned
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, v: str) -> str:
+        cleaned = v.strip()
+        if "@" not in cleaned or "." not in cleaned.split("@")[-1]:
+            raise ValueError("Please provide a valid email address")
+        return cleaned
+
+
+class ContactMessageResponse(BaseModel):
+    id: int
+    name: str
+    email: str
+    service: str
+    message: str
+    created_at: datetime
+
+
+class DeleteContactResponse(BaseModel):
+    message: str
+    deleted_id: int
