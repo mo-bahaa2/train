@@ -13,7 +13,9 @@ def get_supabase() -> Client:
     if _supabase_client is not None:
         return _supabase_client
 
-    url = os.getenv("SUPABASE_URL", "").strip()
+    url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+    if url.endswith("/rest/v1"):
+        url = url[: -len("/rest/v1")]
     key = os.getenv("SUPABASE_KEY", "").strip()
 
     if not url or not key or "your-project-ref" in url:

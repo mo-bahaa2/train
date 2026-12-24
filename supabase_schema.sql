@@ -9,6 +9,11 @@ CREATE TABLE IF NOT EXISTS public.tool_suggestions (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Grant table & sequence privileges for Supabase API roles
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON TABLE public.tool_suggestions TO anon, authenticated, service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.tool_suggestions_id_seq TO anon, authenticated, service_role;
+
 -- Optional: enable RLS if using the anon key directly;
 -- if you use the service_role key in FastAPI .env, FastAPI bypasses RLS automatically.
 ALTER TABLE public.tool_suggestions ENABLE ROW LEVEL SECURITY;
